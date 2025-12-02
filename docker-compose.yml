@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: "notification_bot"
+    command: uv run python -m main
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - .:/app
